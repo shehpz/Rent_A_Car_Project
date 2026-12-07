@@ -9,7 +9,7 @@ namespace Rent_A_Car_Project.Models
 {
     public class RentAcarDBContext : DbContext
     {
-        public RentAcarDBContext() : base("name=RentAcarDBContext")
+        public RentAcarDBContext() : base("name=RentACarDB")
         {
         }
 
