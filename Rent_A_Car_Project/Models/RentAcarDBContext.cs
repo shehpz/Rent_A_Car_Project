@@ -12,7 +12,9 @@ namespace Rent_A_Car_Project.Models
         public RentAcarDBContext() : base("name=RentACarDB")
         {
         }
-
-
+        public DbSet<Account.RAC_Admin> RAC_Admins { get; set; }
+        public DbSet<Account.RAC_Customer> RAC_Customers { get; set; }
+        public DbSet<Rental.RAC_Car> RAC_Cars { get; set; }
+        public DbSet<Rental.RAC_Rental> RAC_Rentals { get; set; }
     }
 }
