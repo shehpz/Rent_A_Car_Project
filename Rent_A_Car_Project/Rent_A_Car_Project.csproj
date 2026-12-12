@@ -132,11 +132,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\Account\RAC_Customer.cs" />
-    <Compile Include="Models\Account\RAC_Admin.cs" />
+    <Compile Include="Models\Account\Customer.cs" />
+    <Compile Include="Models\Account\Admin.cs" />
     <Compile Include="Models\RentAcarDBContext.cs" />
-    <Compile Include="Models\Rental\RAC_Car.cs" />
-    <Compile Include="Models\Rental\RAC_Rental.cs" />
+    <Compile Include="Models\Rental\Car.cs" />
+    <Compile Include="Models\Rental\Rental.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

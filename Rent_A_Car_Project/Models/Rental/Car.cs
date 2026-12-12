@@ -6,7 +6,7 @@ using System.Web;
 
 namespace Rent_A_Car_Project.Models.Rental
 {
-    public class RAC_Car
+    public class Car
     {
         [Key]
         public int ID { get; set; }
@@ -40,7 +40,7 @@ namespace Rent_A_Car_Project.Models.Rental
         public bool IsAvailable { get; set; } = true;
 
         
-        public virtual ICollection<RAC_Rental> Rentals { get; set; }
+        public virtual ICollection<Rental> Rentals { get; set; }
 
     }
 }

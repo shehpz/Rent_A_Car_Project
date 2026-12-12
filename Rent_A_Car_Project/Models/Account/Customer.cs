@@ -8,7 +8,7 @@ using System.Web;
 
 namespace Rent_A_Car_Project.Models.Account
 {
-    public class RAC_Customer
+    public class Customer
     {
         [Key]
         public int Id { get; set; }
@@ -41,7 +41,7 @@ namespace Rent_A_Car_Project.Models.Account
         [StringLength(20)]
         public string DriverLicenseNo { get; set; }
 
-        public virtual ICollection<RAC_Rental> Rentals { get; set; }
+        public virtual ICollection<Rental.Rental> Rentals { get; set; }
 
     }
 }

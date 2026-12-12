@@ -8,7 +8,7 @@ using System.Web;
 
 namespace Rent_A_Car_Project.Models.Rental
 {
-    public class RAC_Rental
+    public class Rental
     {
         [Key]
         public int ID { get; set; }
@@ -56,10 +56,10 @@ namespace Rent_A_Car_Project.Models.Rental
          */
 
         [ForeignKey("CarID")]
-        public virtual RAC_Car Car { get; set; }
+        public virtual Car Car { get; set; }
 
         [ForeignKey("CustomerID")]
-        public virtual RAC_Customer Customer { get; set; }
+        public virtual Customer Customer { get; set; }
     }
 
 }

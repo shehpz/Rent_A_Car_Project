@@ -7,7 +7,7 @@ using System.Web;
 
 namespace Rent_A_Car_Project.Models.Account
 {
-    public class RAC_Admin
+    public class Admin
     {
         [Key]
         public int ID { get; set; }
