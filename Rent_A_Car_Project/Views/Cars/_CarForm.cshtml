@@ -1,0 +1,51 @@
+﻿@model Rent_A_Car_Project.Models.Rental.Car
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@if (Model.ID != 0)
+{
+    @Html.HiddenFor(m => m.ID)
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Marka</label>
+        @Html.TextBoxFor(m => m.Brand, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Brand, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Model</label>
+        @Html.TextBoxFor(m => m.Model, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Model, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Yıl</label>
+        @Html.TextBoxFor(m => m.Year, new { @class = "form-control", type = "number" })
+        @Html.ValidationMessageFor(m => m.Year, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Plaka</label>
+        @Html.TextBoxFor(m => m.PlateNumber, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.PlateNumber, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Günlük Ücret (TL)</label>
+        @Html.TextBoxFor(m => m.DailyRentalPrice, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DailyRentalPrice, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Yakıt Tipi</label>
+        @Html.DropDownListFor(m => m.FuelType, new SelectList(new[] { "Benzin", "Dizel", "LPG", "Hibrit", "Elektrik" }, Model.FuelType), "Seçiniz", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.FuelType, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Vites Tipi</label>
+        @Html.DropDownListFor(m => m.TransmissionType, new SelectList(new[] { "Manuel", "Otomatik" }, Model.TransmissionType), "Seçiniz", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.TransmissionType, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check">
+            @Html.CheckBoxFor(m => m.IsAvailable, new { @class = "form-check-input" })
+            <label class="form-check-label">Müsait</label>
+        </div>
+    </div>
+</div>

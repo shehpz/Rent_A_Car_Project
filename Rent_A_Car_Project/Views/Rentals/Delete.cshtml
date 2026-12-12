@@ -1,0 +1,27 @@
+﻿@model Rent_A_Car_Project.Models.Rental.Rental
+@{
+    ViewBag.Title = "Kiralama Sil";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2 class="mb-3">Kiralama Sil</h2>
+
+<div class="admin-card p-4">
+    <p class="text-danger">Bu kiralama kaydını silmek istediğinize emin misiniz?</p>
+    <dl class="row">
+        <dt class="col-sm-3">Araç</dt>
+        <dd class="col-sm-9">@Model.Car.Brand @Model.Car.Model (@Model.Car.PlateNumber)</dd>
+        <dt class="col-sm-3">Müşteri</dt>
+        <dd class="col-sm-9">@Model.Customer.FullName</dd>
+        <dt class="col-sm-3">Tarih Aralığı</dt>
+        <dd class="col-sm-9">@Model.PickupDate.ToString("dd.MM.yyyy") - @Model.ReturnDate.ToString("dd.MM.yyyy")</dd>
+        <dt class="col-sm-3">Toplam Ücret</dt>
+        <dd class="col-sm-9">@Model.TotalPrice.ToString("N2") TL</dd>
+    </dl>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Vazgeç</a>
+    }
+</div>

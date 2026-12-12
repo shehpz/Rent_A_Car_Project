@@ -1,48 +1,76 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - Admin Panel</title>
-    @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
-    @Styles.Render("~/Content/Site.css")
-    
+    <title>@ViewBag.Title - Rent A Car Yönetim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Admin_Panel.css" rel="stylesheet" />
 </head>
-<body id="admin-panel">
-    <nav class="navbar fg-2 border-opacity-25 border-dark border-bottom" id="admin-top-navbar">
+<body>
+
+    <nav class="navbar admin-navbar fixed-top px-3">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">
-                <img src="~/favicon.ico" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
-                Rent a Car Admin Panel
-            </a>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-secondary btn-sm me-3 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar">
+                    Menü
+                </button>
+                <a class="admin-brand d-flex align-items-center" href="@Url.Action("Dashboard", "Admin")">
+                    <span class="brand-icon">R</span>Rent A Car
+                </a>
+            </div>
+
+            <div class="admin-user">
+                <span class="admin-avatar" id="userAvatar"></span>
+                <span class="d-none d-sm-inline" id="userName">@User.Identity.Name</span>
+                @using (Html.BeginForm("Logout", "Account", new { area = "" }, FormMethod.Post, new { @class = "d-inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Çıkış Yap</button>
+                }
+            </div>
         </div>
     </nav>
 
-    <div class="flex-row" id="admin-shell">
-        <aside class="admin_sidebar" id="admin-side-bar">
-            <ul class="nav flex-column" id="admin-lside-navbar">
-                <li class="nav-item">
-                    <a class="nav-link @if(ViewBag.ActivePage == "Dashboard") { @Html.Raw("active") }" aria-current="page" href="@Url.Action("Dashboard", "Admin")">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link @if(ViewBag.ActivePage == "Customers") { @Html.Raw("active") }" href="@Url.Action("Customers", "Admin")">Customers</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link @if(ViewBag.ActivePage == "Rentals") { @Html.Raw("active") }" href="@Url.Action("Rentals", "Admin")">Rentals</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link @if(ViewBag.ActivePage == "Vehicles") { @Html.Raw("active") }" href="@Url.Action("Vehicles", "Admin")">Vehicles</a>
-                </li>
-            </ul>
-        </aside>
-        <div class="admin_content" id="admin-content">
-            @RenderBody()
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-2 p-0 admin-sidebar-col">
+                <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Yönetim Menüsü</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar"></button>
+                    </div>
+                    <div class="offcanvas-body d-flex flex-column p-3">
+                        <div class="sidebar-title">Yönetim</div>
+                        <ul class="nav nav-pills flex-column mb-auto gap-1">
+                            <li class="nav-item">
+                                <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">Genel Bakış</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="@Url.Action("Index", "Cars")" class="nav-link">Araçlar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="@Url.Action("Index", "Rentals")" class="nav-link">Kiralamalar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="@Url.Action("Index", "Customers")" class="nav-link">Müşteriler</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <main class="col-lg-10 p-4 admin-content">
+                @RenderBody()
+            </main>
+
         </div>
     </div>
 
-
-    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/adminPanel.js"></script>
+    @RenderSection("scripts", required: false)
 </body>
 </html>

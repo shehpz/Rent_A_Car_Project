@@ -1,0 +1,50 @@
+﻿@model Rent_A_Car_Project.Models.Rental.Rental
+@{
+    ViewBag.Title = "Kiralama Düzenle";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2 class="mb-3">Kiralama Düzenle</h2>
+
+<div class="admin-card p-4">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(m => m.ID)
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Araç</label>
+                <input type="text" class="form-control" value="@Model.Car.Brand @Model.Car.Model (@Model.Car.PlateNumber)" disabled />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Müşteri</label>
+                <input type="text" class="form-control" value="@Model.Customer.FullName" disabled />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Alış Tarihi</label>
+                @Html.TextBoxFor(m => m.PickupDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.PickupDate, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Teslim Tarihi</label>
+                @Html.TextBoxFor(m => m.ReturnDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.ReturnDate, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Durum</label>
+                <select name="Status" class="form-select">
+                    <option value="Active" @(Model.Status == "Active" ? "selected" : "")>Aktif</option>
+                    <option value="Completed" @(Model.Status == "Completed" ? "selected" : "")>Tamamlandı</option>
+                    <option value="Cancelled" @(Model.Status == "Cancelled" ? "selected" : "")>İptal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Vazgeç</a>
+        </div>
+    }
+</div>

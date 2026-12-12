@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Rent_A_Car_Project.Models.Rental.Rental>
+@{
+    ViewBag.Title = "Kiralamalarım";
+}
+
+<h2 class="mb-3">Kiralamalarım</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="table-responsive admin-card">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Araç</th>
+                <th>Alış</th>
+                <th>Teslim</th>
+                <th>Toplam Ücret</th>
+                <th>Durum</th>
+                <th class="text-end">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Car.Brand @r.Car.Model <small class="text-muted">@r.Car.PlateNumber</small></td>
+                    <td>@r.PickupDate.ToString("dd.MM.yyyy")</td>
+                    <td>@r.ReturnDate.ToString("dd.MM.yyyy")</td>
+                    <td>@r.TotalPrice.ToString("N2") TL</td>
+                    <td>
+                        @if (r.Status == "Active")
+                        {
+                            <span class="badge bg-primary">Aktif</span>
+                        }
+                        else if (r.Status == "Completed")
+                        {
+                            <span class="badge bg-success">Tamamlandı</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">İptal</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (r.Status == "Active")
+                        {
+                            using (Html.BeginForm("Cancel", "Panel", new { id = r.ID }, FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Kiralama iptal edilsin mi?');">İptal Et</button>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">Henüz kiralama kaydınız yok.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
