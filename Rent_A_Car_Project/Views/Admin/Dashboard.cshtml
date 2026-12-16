@@ -1,9 +1,89 @@
-﻿
+﻿@model Rent_A_Car_Project.Models.DashboardViewModel
 @{
-    ViewBag.Title = "Dashboard";
+    ViewBag.Title = "Genel Bakış";
     Layout = "~/Views/Shared/Admin_Layout.cshtml";
-    ViewBag.ActivePage = "Dashboard";
 }
 
-<h2>Dashboard</h2>
+<h2 class="mb-3">Genel Bakış</h2>
 
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Toplam Araç</div>
+            <div class="stat-value">@Model.TotalCars</div>
+            <small class="text-muted">@Model.AvailableCars müsait, @Model.RentedCars kirada</small>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Müşteri</div>
+            <div class="stat-value">@Model.TotalCustomers</div>
+            <small class="text-muted">Kayıtlı müşteri</small>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Aktif Kiralama</div>
+            <div class="stat-value">@Model.ActiveRentals</div>
+            <small class="@(Model.OverdueRentals > 0 ? "text-danger" : "text-muted")">@Model.OverdueRentals geciken teslim</small>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Toplam Gelir</div>
+            <div class="stat-value">@Model.TotalRevenue.ToString("N0") TL</div>
+            <small class="text-muted">İptaller hariç</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="admin-card p-3">
+            <h5 class="mb-3">Kiradaki Araçlar</h5>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Araç</th><th>Müşteri</th><th>Teslim</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.ActiveRentalList)
+                        {
+                            <tr>
+                                <td>@r.Car.Brand @r.Car.Model</td>
+                                <td>@r.Customer.FullName</td>
+                                <td class="@(r.ReturnDate < DateTime.Today ? "text-danger fw-bold" : "")">@r.ReturnDate.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                        }
+                        @if (!Model.ActiveRentalList.Any())
+                        {
+                            <tr><td colspan="3" class="text-center text-muted">Kirada araç yok.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="admin-card p-3">
+            <h5 class="mb-3">Son Kiralamalar</h5>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Araç</th><th>Müşteri</th><th>Ücret</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.RecentRentals)
+                        {
+                            <tr>
+                                <td>@r.Car.Brand @r.Car.Model</td>
+                                <td>@r.Customer.FullName</td>
+                                <td>@r.TotalPrice.ToString("N0") TL</td>
+                            </tr>
+                        }
+                        @if (!Model.RecentRentals.Any())
+                        {
+                            <tr><td colspan="3" class="text-center text-muted">Kayıt yok.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

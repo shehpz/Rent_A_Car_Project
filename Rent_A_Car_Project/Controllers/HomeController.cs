@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Rent_A_Car_Project.Models;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Rent_A_Car_Project.Controllers
@@ -10,21 +8,11 @@ namespace Rent_A_Car_Project.Controllers
     {
         public ActionResult Index()
         {
-            return View();
-        }
-
-        public ActionResult About()
-        {
-            ViewBag.Message = "Your application description page.";
-
-            return View();
-        }
-
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
-
-            return View();
+            using (var db = new RentAcarDBContext())
+            {
+                var cars = db.Cars.Where(c => c.IsAvailable).OrderBy(c => c.DailyRentalPrice).Take(6).ToList();
+                return View(cars);
+            }
         }
     }
 }

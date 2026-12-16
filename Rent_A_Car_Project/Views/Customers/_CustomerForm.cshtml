@@ -1,0 +1,40 @@
+﻿@model Rent_A_Car_Project.Models.Account.Customer
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@if (Model.Id != 0)
+{
+    @Html.HiddenFor(m => m.Id)
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Ad</label>
+        @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Soyad</label>
+        @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">E-posta</label>
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Şifre@(Model.Id != 0 ? " (boş bırakılırsa değişmez)" : "")</label>
+        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Telefon</label>
+        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Ehliyet No</label>
+        @Html.TextBoxFor(m => m.DriverLicenseNo, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DriverLicenseNo, "", new { @class = "text-danger" })
+    </div>
+</div>

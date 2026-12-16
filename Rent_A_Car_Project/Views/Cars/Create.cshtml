@@ -1,0 +1,19 @@
+﻿@model Rent_A_Car_Project.Models.Rental.Car
+@{
+    ViewBag.Title = "Yeni Araç Ekle";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2 class="mb-3">Yeni Araç Ekle</h2>
+
+<div class="admin-card p-4">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.Partial("_CarForm", Model)
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Vazgeç</a>
+        </div>
+    }
+</div>

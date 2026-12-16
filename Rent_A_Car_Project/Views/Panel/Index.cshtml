@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Rent_A_Car_Project.Models.Rental.Car>
+@{
+    ViewBag.Title = "Araçlar";
+}
+
+<h2 class="mb-3">Araçlar</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Marka veya model ara" />
+    </div>
+    <div class="col-md-3">
+        <select name="fuel" class="form-select">
+            <option value="">Tüm Yakıt Tipleri</option>
+            @foreach (var f in new[] { "Benzin", "Dizel", "LPG", "Hibrit", "Elektrik" })
+            {
+                <option value="@f" @(ViewBag.Fuel == f ? "selected" : "")>@f</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-outline-primary">Filtrele</button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+
+<div class="row g-3">
+    @foreach (var car in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card car-card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between">
+                    <h5>@car.Brand @car.Model</h5>
+                    @if (car.IsAvailable)
+                    {
+                        <span class="badge bg-success align-self-start">Müsait</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark align-self-start">Kirada</span>
+                    }
+                </div>
+                <p class="text-muted mb-2">@car.Year &middot; @car.FuelType &middot; @car.TransmissionType</p>
+                <div class="car-price mb-3">@car.DailyRentalPrice.ToString("N0") TL <small class="text-muted">/ gün</small></div>
+                @if (car.IsAvailable)
+                {
+                    <a href="@Url.Action("Rent", new { id = car.ID })" class="btn btn-primary mt-auto">Kirala</a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary mt-auto" disabled>Müsait Değil</button>
+                }
+            </div>
+        </div>
+    }
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Araç bulunamadı.</p>
+    }
+</div>
